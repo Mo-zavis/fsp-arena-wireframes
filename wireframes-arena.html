@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSP Arena -- Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #0000FF;
+  --blue-dark: #0000CC;
+  --text: #4D4D4D;
+  --text-sec: #6A6D78;
+  --text-dim: #B1B1B1;
+  --border: #E6E6E6;
+  --bg: #FFFFFF;
+  --bg-tint: #F5F7FF;
+  --bg-off: #FAFAFA;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 24px rgba(0,0,0,0.1);
+  --phone-w: 390px;
+  --phone-h: 844px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- NAV ---- */
+.top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(0,0,255,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+}
+.top-nav .logo { color: #fff; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.top-nav .logo span { opacity: 0.5; }
+.top-nav-links { display: flex; gap: 4px; }
+.top-nav-links a {
+  color: rgba(255,255,255,0.7); text-decoration: none; font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: var(--radius-pill); transition: all 0.2s;
+}
+.top-nav-links a:hover, .top-nav-links a.active { color: #fff; background: rgba(255,255,255,0.12); }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0000FF 0%, #0000CC 40%, #0000FF 70%, #1a1aff 100%);
+  background-size: 400% 400%; animation: heroGrad 12s ease infinite;
+  color: #fff; text-align: center; padding: 120px 40px 80px; position: relative; overflow: hidden;
+}
+@keyframes heroGrad { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin-bottom: 16px; }
+.hero p { font-size: 18px; opacity: 0.85; max-width: 500px; line-height: 1.5; }
+.hero .badges { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; justify-content: center; }
+.hero .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); padding: 6px 16px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ---- SECTION ---- */
+.section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+.section-alt { background: var(--bg-tint); }
+.section-blue { background: var(--blue); color: #fff; }
+.section-kicker { font-size: 12px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 12px; }
+.section-blue .section-kicker { color: rgba(255,255,255,0.6); }
+.section h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 12px; }
+.section p.sub { font-size: 18px; color: var(--text-sec); max-width: 600px; line-height: 1.5; margin-bottom: 40px; }
+.section-blue p.sub { color: rgba(255,255,255,0.7); }
+
+/* ---- FLOW SELECTOR ---- */
+.flow-tabs {
+  display: flex; gap: 6px; padding: 4px; background: #F0F0F0; border-radius: var(--radius-pill);
+  margin-bottom: 48px; width: fit-content;
+}
+.flow-tab {
+  padding: 10px 24px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 500;
+  color: var(--text); background: transparent; border: none; cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+}
+.flow-tab.active { background: var(--blue); color: #fff; }
+.flow-tab:hover:not(.active) { background: #E8E8E8; }
+
+/* ---- PHONE FRAME ---- */
+.phone-row {
+  display: flex; gap: 40px; overflow-x: auto; padding-bottom: 20px;
+  scrollbar-width: none; -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+.phone-row::-webkit-scrollbar { display: none; }
+
+.phone-wrap {
+  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  scroll-snap-align: start;
+}
+.phone-label { font-size: 13px; font-weight: 600; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.15em; }
+
+.phone {
+  width: var(--phone-w); height: var(--phone-h);
+  background: #fff; border-radius: 40px; overflow: hidden;
+  border: 6px solid #1a1a1a; position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15), inset 0 0 0 2px rgba(255,255,255,0.1);
+}
+.phone .notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 28px; background: #1a1a1a; border-radius: 0 0 18px 18px; z-index: 10;
+}
+.phone-screen {
+  width: 100%; height: 100%; overflow-y: auto; background: #fff;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.phone-screen::-webkit-scrollbar { display: none; }
+
+/* ---- SCREEN INTERNALS ---- */
+.s-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 40px 20px 12px; font-size: 15px; font-weight: 500; position: sticky; top: 0;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); z-index: 5;
+}
+.s-bar-blue { background: rgba(0,0,255,0.97); color: #fff; }
+.s-bar .back { color: var(--blue); font-size: 14px; font-weight: 500; cursor: pointer; }
+.s-bar-blue .back { color: rgba(255,255,255,0.8); }
+
+.s-content { padding: 0 20px 40px; }
+
+.s-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+.s-subtitle { font-size: 14px; color: var(--text-sec); margin-bottom: 20px; line-height: 1.4; }
+
+.s-search {
+  display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+  background: var(--bg-off); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+.s-search span { color: var(--text-dim); font-size: 14px; }
+
+.s-chips { display: flex; gap: 6px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.s-chips::-webkit-scrollbar { display: none; }
+.s-chip {
+  padding: 6px 14px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 500;
+  white-space: nowrap; background: var(--bg-off); border: 1px solid var(--border); color: var(--text);
+  flex-shrink: 0;
+}
+.s-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* arena cards */
+.s-card {
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px;
+  transition: all 0.2s;
+}
+.s-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.s-card-img { height: 120px; background: linear-gradient(135deg, #0000FF 0%, #1a1aff 100%); position: relative; }
+.s-card-img .s-card-badge {
+  position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.5); color: #fff;
+  padding: 3px 10px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.s-card-body { padding: 16px; }
+.s-card-body h3 { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+.s-card-body .sport { font-size: 12px; color: var(--blue); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+.s-card-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-sec); margin-bottom: 12px; }
+.s-btn {
+  display: block; width: 100%; padding: 10px; background: var(--blue); color: #fff; border: none;
+  border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; text-align: center; transition: opacity 0.2s;
+}
+.s-btn:hover { opacity: 0.9; }
+.s-btn-outline {
+  display: block; width: 100%; padding: 10px; background: transparent; color: var(--blue);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit;
+  font-size: 14px; font-weight: 500; cursor: pointer; text-align: center; transition: all 0.2s;
+}
+
+/* detail page */
+.s-cover { height: 200px; background: linear-gradient(135deg, #0000FF, #1a1aff); }
+.s-host { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.s-host-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 600; }
+.s-host-name { font-size: 14px; font-weight: 500; }
+.s-host-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.s-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.s-kpi { text-align: center; padding: 12px 8px; background: var(--bg-off); border-radius: var(--radius-sm); }
+.s-kpi-val { font-size: 20px; font-weight: 600; color: var(--text); }
+.s-kpi-label { font-size: 10px; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+
+.s-divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+.s-section-title { font-size: 12px; font-weight: 600; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 12px; }
+
+.s-reward { display: flex; gap: 12px; }
+.s-reward-img { width: 100px; height: 80px; background: linear-gradient(135deg, #f97316, #fbbf24); border-radius: var(--radius-sm); flex-shrink: 0; }
+.s-reward-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.s-reward-text p { font-size: 13px; color: var(--text-sec); line-height: 1.4; }
+
+.s-division { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+.s-div-bar { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.s-div-fill { height: 100%; background: var(--blue); border-radius: 4px; }
+
+.s-sticky-cta { position: sticky; bottom: 0; padding: 16px 20px; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
+
+/* stepper */
+.s-stepper { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 24px; padding: 0 20px; }
+.s-step { display: flex; align-items: center; gap: 0; }
+.s-step-dot {
+  width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; border: 2px solid var(--border); color: var(--text-dim); background: #fff;
+}
+.s-step-dot.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.s-step-dot.done { background: #16a34a; color: #fff; border-color: #16a34a; }
+.s-step-line { width: 40px; height: 2px; background: var(--border); }
+.s-step-line.done { background: #16a34a; }
+
+/* form elements */
+.s-field { margin-bottom: 16px; }
+.s-field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-sec); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.s-input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+  font-family: inherit; font-size: 14px; color: var(--text); background: #fff;
+}
+.s-textarea { min-height: 80px; resize: none; }
+
+.s-upload {
+  border: 2px dashed var(--border); border-radius: var(--radius-sm); padding: 30px 20px;
+  text-align: center; color: var(--text-dim); font-size: 13px; cursor: pointer; transition: all 0.2s;
+}
+.s-upload:hover { border-color: var(--blue); color: var(--blue); }
+.s-upload-icon { font-size: 24px; margin-bottom: 6px; }
+
+/* slider */
+.s-slider-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.s-slider-label { width: 60px; font-size: 13px; font-weight: 500; }
+.s-slider { flex: 1; height: 6px; background: var(--border); border-radius: 3px; position: relative; }
+.s-slider-fill { height: 100%; background: var(--blue); border-radius: 3px; }
+.s-slider-val { width: 40px; text-align: right; font-size: 14px; font-weight: 600; }
+
+/* calculator */
+.s-calc { background: var(--bg-off); border-radius: var(--radius-sm); padding: 16px; }
+.s-calc-total { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.s-calc-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.s-calc-row:last-child { border: none; }
+
+/* dashboard */
+.s-status-card { background: linear-gradient(135deg, #0000FF, #1a1aff); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+.s-status-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+.s-status-item .val { font-size: 20px; font-weight: 600; }
+.s-status-item .lbl { font-size: 11px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.s-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.s-tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--text-sec); border-bottom: 2px solid transparent; cursor: pointer; }
+.s-tab.active { color: var(--blue); border-color: var(--blue); }
+
+.s-table { width: 100%; font-size: 12px; }
+.s-table-header { display: flex; padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; font-size: 10px; }
+.s-table-row { display: flex; padding: 10px 0; border-bottom: 1px solid #f5f5f5; align-items: center; }
+.s-table-row.you { background: rgba(0,0,255,0.04); margin: 0 -20px; padding: 10px 20px; border-radius: 8px; }
+.s-table-col { flex: 1; }
+.s-table-col:first-child { flex: 0 0 28px; font-weight: 600; color: var(--text-dim); }
+.s-tier-badge { display: inline-block; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.s-tier-gold { background: #fef3c7; color: #92400e; }
+.s-tier-silver { background: #f1f5f9; color: #475569; }
+
+/* payment options */
+.s-pay-option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer; transition: all 0.2s; }
+.s-pay-option:hover { border-color: var(--blue); background: rgba(0,0,255,0.02); }
+.s-pay-icon { width: 36px; height: 36px; border-radius: 8px; background: #000; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+.s-pay-icon.stripe { background: #635bff; }
+.s-pay-icon.affirm { background: #0fa0ea; }
+.s-pay-icon.sp { background: var(--blue); }
+
+/* review summary */
+.s-summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.s-summary-label { color: var(--text-sec); }
+.s-summary-val { font-weight: 500; }
+
+/* success */
+.s-success { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 30px 40px; }
+.s-success-check { width: 64px; height: 64px; border-radius: 50%; background: #16a34a; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.s-success-check svg { width: 32px; height: 32px; }
+
+/* referral */
+.s-ref { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-off); border-radius: 10px; margin: 12px 0; }
+.s-ref span { flex: 1; font-size: 12px; color: var(--text-sec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-ref-copy { padding: 4px 12px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+/* depth tree */
+.s-tree-row { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bg-off); border-radius: 10px; margin-bottom: 6px; font-size: 13px; }
+.s-tree-depth { width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* payout history */
+.s-payout-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.s-payout-amount { font-weight: 600; }
+.s-payout-badge { padding: 2px 8px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 600; background: #dcfce7; color: #16a34a; }
+
+/* progress bar for wizard */
+.s-progress { height: 3px; background: var(--border); margin: 0 20px 20px; border-radius: 2px; }
+.s-progress-fill { height: 100%; background: var(--blue); border-radius: 2px; transition: width 0.3s; }
+
+/* gallery slots */
+.s-gallery { display: flex; gap: 8px; margin-top: 8px; }
+.s-gallery-slot { width: 56px; height: 56px; border: 2px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-dim); font-size: 18px; cursor: pointer; }
+
+/* date row */
+.s-date-row { display: flex; gap: 12px; }
+.s-date-row .s-field { flex: 1; }
+
+/* sport item in wizard */
+.s-sport-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+.s-sport-item .name { font-size: 14px; font-weight: 500; }
+.s-sport-item .price { font-size: 14px; font-weight: 600; }
+.s-sport-remove { color: var(--text-dim); cursor: pointer; font-size: 18px; }
+
+/* flow container visibility */
+.flow-content { display: none; }
+.flow-content.active { display: block; }
+
+/* ---- SCREEN INVENTORY ---- */
+.inventory { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+.inv-table { width: 100%; border-collapse: collapse; }
+.inv-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; padding: 12px 16px; border-bottom: 2px solid var(--border); }
+.inv-table td { padding: 12px 16px; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
+.inv-table tr:hover td { background: var(--bg-off); }
+.inv-route { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: var(--blue); }
+
+/* ops screen */
+.s-ops-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; margin-bottom: 12px; }
+.s-ops-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.s-ops-meta { font-size: 12px; color: var(--text-sec); line-height: 1.6; }
+.s-ops-actions { display: flex; gap: 8px; margin-top: 12px; }
+.s-btn-green { background: #16a34a; }
+.s-btn-red { background: #dc2626; }
+.s-btn-sm { padding: 8px 16px; font-size: 13px; border: none; color: #fff; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 500; }
+
+@media (max-width: 968px) {
+  .top-nav { padding: 0 20px; }
+  .top-nav-links { display: none; }
+  .section { padding: 60px 24px; }
+  .phone-row { gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 100px 20px 60px; }
+  .hero h1 { font-size: 32px; }
+  .section { padding: 40px 20px; }
+  .phone { width: 340px; height: 736px; }
+  .flow-tabs { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .flow-tabs::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <div class="logo">FSP<span>.</span> Arena Wireframes</div>
+  <div class="top-nav-links">
+    <a href="#flows" class="active">Flows</a>
+    <a href="#inventory">Inventory</a>
+    <a href="#principles">Principles</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Arena Wireframes</h1>
+  <p>Minimalist user flows for Explore, Create, and Captain Dashboard. 11 screens, 4 user types.</p>
+  <div class="badges">
+    <span class="badge">Player</span>
+    <span class="badge">Creator</span>
+    <span class="badge">Captain</span>
+    <span class="badge">Ops Admin</span>
+  </div>
+</section>
+
+<!-- FLOWS -->
+<section id="flows" class="section">
+  <div class="section-kicker">User Flows</div>
+  <h2>Interactive Wireframes</h2>
+  <p class="sub">Scroll horizontally through each flow. Every screen is pixel-accurate to a 390x844 viewport.</p>
+
+  <div class="flow-tabs">
+    <button class="flow-tab active" onclick="showFlow('explore')">Explore & Join</button>
+    <button class="flow-tab" onclick="showFlow('create')">Create Arena</button>
+    <button class="flow-tab" onclick="showFlow('captain')">Captain Dashboard</button>
+    <button class="flow-tab" onclick="showFlow('ops')">Ops Review</button>
+  </div>
+
+  <!-- ====== FLOW: EXPLORE ====== -->
+  <div id="flow-explore" class="flow-content active">
+    <div class="phone-row">
+
+      <!-- 1.1 Explore -->
+      <div class="phone-wrap">
+        <span class="phone-label">1 -- Explore</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar">
+              <div style="font-weight:600;">FSP<span style="color:var(--blue)">.</span></div>
+              <div style="display:flex;gap:12px;color:var(--text-dim);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="7" r="4"/><path d="M3 18c0-4 3.5-7 7-7s7 3 7 7"/></svg>
+              </div>
+            </div>
+            <div class="s-content">
+              <div class="s-title">Explore Arenas</div>
+              <div class="s-search"><svg width="16" height="16" fill="none" stroke="#B1B1B1" stroke-width="2"><circle cx="7" cy="7" r="5"/><line x1="11" y1="11" x2="15" y2="15"/></svg><span>Search arenas, hosts, sports...</span></div>
+              <div class="s-chips">
+                <span class="s-chip active">All</span>
+                <span class="s-chip">Trending</span>
+                <span class="s-chip">Beer Pong</span>
+                <span class="s-chip">Squash</span>
+                <span class="s-chip">Bowling</span>
+              </div>
+
+              <div class="s-card">
+                <div class="s-card-img"><div class="s-card-badge">Trending</div></div>
+                <div class="s-card-body">
+                  <h3>NELK Boys</h3>
+                  <div class="sport">Beer Pong</div>
+                  <div class="s-card-row"><span>2.4K joined</span><span>45 days left</span></div>
+                  <div style="font-size:18px;font-weight:600;margin-bottom:12px;">$399 <span style="font-size:13px;color:var(--text-sec);font-weight:400;">entry</span></div>
+                  <button class="s-btn">VIEW</button>
+                </div>
+              </div>
+
+              <div class="s-card">
+                <div class="s-card-img" style="background:linear-gradient(135deg,#1a5c3b,#10B981);"><div class="s-card-badge">New</div></div>
+                <div class="s-card-body">
+                  <h3>World Premier Squash</h3>
+                  <div class="sport">Squash</div>
+                  <div class="s-card-row"><span>1.8K joined</span><span>60 days left</span></div>
+                  <div style="font-size:18px;font-weight:600;margin-bottom:12px;">$399 <span style="font-size:13px;color:var(--text-sec);font-weight:400;">entry</span></div>
+                  <button class="s-btn">VIEW</button>
+                </div>
+              </div>
+
+              <div class="s-card">
+                <div class="s-card-img" style="background:linear-gradient(135deg,#5c4a1a,#F59E0B);"></div>
+                <div class="s-card-body">
+                  <h3>World Bowling League</h3>
+                  <div class="sport">Bowling</div>
+                  <div class="s-card-row"><span>1.2K joined</span><span>30 days left</span></div>
+                  <div style="font-size:18px;font-weight:600;margin-bottom:12px;">$399 <span style="font-size:13px;color:var(--text-sec);font-weight:400;">entry</span></div>
+                  <button class="s-btn">VIEW</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Detail -->
+      <div class="phone-wrap">
+        <span class="phone-label">2 -- Arena Detail</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-cover"></div>
+            <div class="s-content" style="margin-top:-20px;background:#fff;border-radius:20px 20px 0 0;position:relative;z-index:2;padding-top:20px;">
+              <div class="s-host">
+                <div class="s-host-avatar">N</div>
+                <div><div class="s-host-name">NELK Boys</div><div class="s-host-label">Host</div></div>
+              </div>
+              <div class="s-title">NELK Boys Arena</div>
+              <div class="s-subtitle">The ultimate beer pong experience. Compete against the best for massive prizes.</div>
+              <div class="s-kpis">
+                <div class="s-kpi"><div class="s-kpi-val">2,400</div><div class="s-kpi-label">Joined</div></div>
+                <div class="s-kpi"><div class="s-kpi-val">1</div><div class="s-kpi-label">Sport</div></div>
+                <div class="s-kpi"><div class="s-kpi-val">45</div><div class="s-kpi-label">Days Left</div></div>
+              </div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Reward</div>
+              <div class="s-reward">
+                <div class="s-reward-img"></div>
+                <div class="s-reward-text">
+                  <h4>Trip to Cancun + $10K</h4>
+                  <p>Top 15 performers win. 5 Golden Ticket wild card slots.</p>
+                </div>
+              </div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Divisions</div>
+              <div class="s-division"><span style="width:80px">Premier</span><div class="s-div-bar"><div class="s-div-fill" style="width:85%"></div></div><span style="font-size:12px;color:var(--text-dim)">75 seats</span></div>
+              <div class="s-division"><span style="width:80px">Challenger</span><div class="s-div-bar"><div class="s-div-fill" style="width:40%;background:#16a34a"></div></div><span style="font-size:12px;color:var(--text-dim)">Open</span></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Entry</div>
+              <div style="font-size:20px;font-weight:600;margin-bottom:4px;">$399 <span style="font-size:14px;color:var(--text-sec);font-weight:400;">or 5,000 SP</span></div>
+              <div style="height:80px"></div>
+            </div>
+            <div class="s-sticky-cta"><button class="s-btn">JOIN THIS ARENA</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 Join Step 1 -->
+      <div class="phone-wrap">
+        <span class="phone-label">3 -- Join: Sport</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-weight:500;font-size:14px;">Join NELK Boys</div><div style="width:40px"></div></div>
+            <div class="s-stepper">
+              <div class="s-step"><div class="s-step-dot active">1</div></div>
+              <div class="s-step-line"></div>
+              <div class="s-step"><div class="s-step-dot">2</div></div>
+              <div class="s-step-line"></div>
+              <div class="s-step"><div class="s-step-dot">3</div></div>
+            </div>
+            <div class="s-content">
+              <div class="s-title">Select Sport</div>
+              <div class="s-subtitle">Choose which sport to compete in.</div>
+              <div class="s-sport-item" style="border-color:var(--blue);background:rgba(0,0,255,0.03);">
+                <div><div class="name">Beer Pong</div></div>
+                <div class="price">$399</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-sec);margin-top:12px;padding:10px 14px;background:var(--bg-off);border-radius:10px;">Already in this arena? 2nd sport: <strong>$199.50</strong> (50% subsidy)</div>
+              <div style="height:40px"></div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 Join Step 2 -->
+      <div class="phone-wrap">
+        <span class="phone-label">4 -- Join: Review</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-weight:500;font-size:14px;">Join NELK Boys</div><div style="width:40px"></div></div>
+            <div class="s-stepper">
+              <div class="s-step"><div class="s-step-dot done">&#10003;</div></div>
+              <div class="s-step-line done"></div>
+              <div class="s-step"><div class="s-step-dot active">2</div></div>
+              <div class="s-step-line"></div>
+              <div class="s-step"><div class="s-step-dot">3</div></div>
+            </div>
+            <div class="s-content">
+              <div class="s-title">Review</div>
+              <div class="s-subtitle">Confirm your entry details.</div>
+              <div class="s-summary-row"><span class="s-summary-label">Arena</span><span class="s-summary-val">NELK Boys</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Sport</span><span class="s-summary-val">Beer Pong</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Entry Fee</span><span class="s-summary-val">$399</span></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Reward Preview</div>
+              <div class="s-reward" style="margin-bottom:16px;">
+                <div class="s-reward-img"></div>
+                <div class="s-reward-text">
+                  <h4>Trip to Cancun + $10K</h4>
+                  <p>15 winners + 5 Golden Ticket slots</p>
+                </div>
+              </div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Captain Path</div>
+              <p style="font-size:13px;color:var(--text-sec);line-height:1.5;margin-bottom:24px;">Build a squad of 30 paid members to become a Captain and earn monthly payouts.</p>
+              <button class="s-btn">CONTINUE TO PAY</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Join Step 3 -->
+      <div class="phone-wrap">
+        <span class="phone-label">5 -- Join: Pay</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-weight:500;font-size:14px;">Join NELK Boys</div><div style="width:40px"></div></div>
+            <div class="s-stepper">
+              <div class="s-step"><div class="s-step-dot done">&#10003;</div></div>
+              <div class="s-step-line done"></div>
+              <div class="s-step"><div class="s-step-dot done">&#10003;</div></div>
+              <div class="s-step-line done"></div>
+              <div class="s-step"><div class="s-step-dot active">3</div></div>
+            </div>
+            <div class="s-content">
+              <div class="s-title">Payment</div>
+              <div class="s-subtitle">Choose how to pay.</div>
+              <div class="s-pay-option"><div class="s-pay-icon">Pay</div><div><div style="font-size:14px;font-weight:500;">Apple Pay</div></div></div>
+              <div class="s-pay-option"><div class="s-pay-icon stripe">S</div><div><div style="font-size:14px;font-weight:500;">Credit / Debit Card</div></div></div>
+              <div class="s-pay-option"><div class="s-pay-icon affirm">A</div><div><div style="font-size:14px;font-weight:500;">Pay over time</div><div style="font-size:11px;color:var(--text-sec);">with Affirm</div></div></div>
+              <div class="s-divider"></div>
+              <div class="s-pay-option" style="border-style:dashed;">
+                <div class="s-pay-icon sp">SP</div>
+                <div><div style="font-size:14px;font-weight:500;">Burn 5,000 SP</div><div style="font-size:11px;color:var(--text-sec);">You have 12,400 SP</div></div>
+              </div>
+              <div class="s-divider"></div>
+              <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:600;margin-bottom:20px;"><span>Total</span><span>$399</span></div>
+              <button class="s-btn">CONFIRM & JOIN</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.6 Success -->
+      <div class="phone-wrap">
+        <span class="phone-label">6 -- Success</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-success">
+              <div class="s-success-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="s-title" style="margin-bottom:4px;">You're In</div>
+              <div style="font-size:15px;color:var(--text-sec);margin-bottom:24px;">NELK Boys Arena -- Beer Pong</div>
+              <div class="s-divider" style="width:100%"></div>
+              <div style="width:100%;text-align:left;">
+                <div class="s-section-title" style="margin-top:16px;">Build Your Squad</div>
+                <p style="font-size:13px;color:var(--text-sec);line-height:1.5;margin-bottom:16px;">Recruit 30 paid members to become a Captain and earn monthly payouts.</p>
+                <div class="s-section-title">Your Referral Link</div>
+                <div class="s-ref"><span>fsp.app/join/nelk/your_handle</span><button class="s-ref-copy">Copy</button></div>
+              </div>
+              <div style="height:20px"></div>
+              <button class="s-btn" style="margin-bottom:10px;">SHARE WITH FRIENDS</button>
+              <button class="s-btn-outline">GO TO ARENA HOME</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== FLOW: CREATE ====== -->
+  <div id="flow-create" class="flow-content">
+    <div class="phone-row">
+
+      <!-- Step 1 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 1 -- Basics</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">X Close</div><div style="font-size:13px;color:var(--text-sec);">Step 1 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:16.6%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Create Your Arena</div>
+              <div class="s-subtitle">Name it, describe it, brand it.</div>
+              <div class="s-field"><label>Arena Name</label><input class="s-input" placeholder="e.g. NELK Boys Arena" maxlength="50"></div>
+              <div class="s-field"><label>Description</label><textarea class="s-input s-textarea" placeholder="What makes this arena special?" maxlength="500"></textarea></div>
+              <div class="s-field"><label>Cover Image (16:9)</label><div class="s-upload"><div class="s-upload-icon">&uarr;</div>Drag & drop or tap to upload<br><span style="font-size:11px;">1920 x 1080 recommended</span></div></div>
+              <div class="s-field"><label>Logo (Square)</label><div class="s-upload" style="padding:16px;"><div class="s-upload-icon">+</div>Upload</div></div>
+              <div class="s-field"><label>Season Dates</label><div class="s-date-row"><div class="s-field" style="margin:0"><input class="s-input" type="text" placeholder="Start date"></div><div class="s-field" style="margin:0"><input class="s-input" type="text" placeholder="End date"></div></div></div>
+              <div style="height:16px"></div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 2 -- Sports</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-size:13px;color:var(--text-sec);">Step 2 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:33.2%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Add Sports</div>
+              <div class="s-subtitle">Choose which sports compete in your arena.</div>
+              <div class="s-field"><select class="s-input"><option>Select sport...</option><option>Beer Pong</option><option>Squash</option><option>Bowling</option></select></div>
+              <div class="s-section-title" style="margin-top:20px;">Added</div>
+              <div class="s-sport-item"><div><div class="name">Beer Pong</div></div><div style="display:flex;align-items:center;gap:12px;"><div class="price">$399</div><span class="s-sport-remove">&times;</span></div></div>
+              <div style="color:var(--blue);font-size:14px;font-weight:500;cursor:pointer;margin:12px 0;">+ Add another sport</div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Multi-Sport Subsidy</div>
+              <div class="s-slider-row"><div class="s-slider-label">Discount</div><div class="s-slider"><div class="s-slider-fill" style="width:50%"></div></div><div class="s-slider-val">50%</div></div>
+              <div style="font-size:12px;color:var(--text-sec);">2nd sport entry: $199.50</div>
+              <div style="height:24px"></div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 3 -- Reward</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-size:13px;color:var(--text-sec);">Step 3 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:49.8%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Set the Reward</div>
+              <div class="s-subtitle">What are players competing for?</div>
+              <div class="s-field"><label>Reward Title</label><input class="s-input" placeholder="e.g. Trip to Cancun + $10K" maxlength="60"></div>
+              <div class="s-field"><label>Description</label><textarea class="s-input s-textarea" placeholder="Describe the prize..." maxlength="1000"></textarea></div>
+              <div class="s-field"><label>Hero Image</label><div class="s-upload"><div class="s-upload-icon">&uarr;</div>Min 1200 x 800</div></div>
+              <div class="s-field"><label>Gallery (up to 5)</label><div class="s-gallery"><div class="s-gallery-slot">+</div><div class="s-gallery-slot">+</div><div class="s-gallery-slot">+</div><div class="s-gallery-slot">+</div><div class="s-gallery-slot">+</div></div></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Winning Slots</div>
+              <div class="s-date-row" style="margin-bottom:20px;">
+                <div class="s-field" style="margin:0"><label>Performance</label><input class="s-input" type="number" value="15"></div>
+                <div class="s-field" style="margin:0"><label>Golden Ticket</label><input class="s-input" type="number" value="5"></div>
+              </div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 4 -- Divisions</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-size:13px;color:var(--text-sec);">Step 4 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:66.4%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Divisions</div>
+              <div class="s-subtitle">Set capacity and tier allocation.</div>
+              <div class="s-section-title">Premier Division</div>
+              <div class="s-field"><label>Seat Cap</label><input class="s-input" type="number" value="75"></div>
+              <div class="s-section-title" style="margin-top:16px;">Challenger Division</div>
+              <div style="font-size:13px;color:var(--text-sec);margin-bottom:20px;">Open capacity (unlimited)</div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Tier Allocation <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-dim);">Must total 100%</span></div>
+              <div class="s-slider-row"><div class="s-slider-label">Gold</div><div class="s-slider"><div class="s-slider-fill" style="width:50%;background:#eab308;"></div></div><div class="s-slider-val">50%</div></div>
+              <div class="s-slider-row"><div class="s-slider-label">Silver</div><div class="s-slider"><div class="s-slider-fill" style="width:30%;background:#94a3b8;"></div></div><div class="s-slider-val">30%</div></div>
+              <div class="s-slider-row"><div class="s-slider-label">Bronze</div><div class="s-slider"><div class="s-slider-fill" style="width:20%;background:#b45309;"></div></div><div class="s-slider-val">20%</div></div>
+              <div style="text-align:right;font-size:13px;font-weight:600;color:var(--text);margin-bottom:20px;">Total: 100%</div>
+              <div class="s-calc">
+                <div class="s-section-title">Preview</div>
+                <div class="s-calc-row"><span>Premier Gold</span><span>~38 seats | 50% pool</span></div>
+                <div class="s-calc-row"><span>Premier Silver</span><span>~23 seats | 30% pool</span></div>
+                <div class="s-calc-row"><span>Premier Bronze</span><span>~14 seats | 20% pool</span></div>
+              </div>
+              <div style="height:20px"></div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 5 -- Revenue</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-size:13px;color:var(--text-sec);">Step 5 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:83%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Revenue Splits</div>
+              <div class="s-subtitle">How entry fees are distributed.</div>
+              <div class="s-slider-row"><div class="s-slider-label">Host</div><div class="s-slider"><div class="s-slider-fill" style="width:60%"></div></div><div class="s-slider-val">60%</div></div>
+              <div class="s-slider-row"><div class="s-slider-label">Captains</div><div class="s-slider"><div class="s-slider-fill" style="width:15%"></div></div><div class="s-slider-val">15%</div></div>
+              <div class="s-slider-row"><div class="s-slider-label">Platform</div><div class="s-slider"><div class="s-slider-fill" style="width:25%"></div></div><div class="s-slider-val">25%</div></div>
+              <div style="text-align:right;font-size:13px;font-weight:600;margin-bottom:20px;">Total: 100%</div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Live Calculator</div>
+              <div style="font-size:13px;color:var(--text-sec);margin-bottom:12px;">If <strong>10,000</strong> players join at <strong>$399</strong>:</div>
+              <div class="s-calc">
+                <div class="s-calc-total">$3,990,000</div>
+                <div class="s-calc-row"><span>Host (60%)</span><span style="font-weight:600;">$2,394,000</span></div>
+                <div class="s-calc-row"><span>Captain Pool (15%)</span><span style="font-weight:600;">$598,500</span></div>
+                <div class="s-calc-row"><span>Platform (25%)</span><span style="font-weight:600;">$997,500</span></div>
+              </div>
+              <div style="height:20px"></div>
+              <button class="s-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="phone-wrap">
+        <span class="phone-label">Step 6 -- Launch</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div class="back">&larr; Back</div><div style="font-size:13px;color:var(--text-sec);">Step 6 of 6</div></div>
+            <div class="s-progress"><div class="s-progress-fill" style="width:100%"></div></div>
+            <div class="s-content">
+              <div class="s-title">Review & Launch</div>
+              <div class="s-subtitle">Everything looks good?</div>
+              <div class="s-card" style="margin-bottom:20px;">
+                <div class="s-card-img" style="height:80px;border-radius:12px;margin:-16px -16px 12px;width:calc(100% + 32px);"></div>
+                <h3 style="font-size:16px;margin-bottom:2px;">NELK Boys Arena</h3>
+                <div style="font-size:12px;color:var(--blue);font-weight:500;">Beer Pong -- Jun 1 - Aug 30, 2026</div>
+              </div>
+              <div class="s-summary-row"><span class="s-summary-label">Entry Fee</span><span class="s-summary-val">$399 / sport</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Subsidy</span><span class="s-summary-val">50% off 2nd sport</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Reward</span><span class="s-summary-val">Cancun + $10K</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Winners</span><span class="s-summary-val">15 + 5 GT</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Premier</span><span class="s-summary-val">75 seats</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Tiers</span><span class="s-summary-val">50 / 30 / 20</span></div>
+              <div class="s-summary-row"><span class="s-summary-label">Splits</span><span class="s-summary-val">60 / 15 / 25</span></div>
+              <div class="s-divider"></div>
+              <p style="font-size:12px;color:var(--text-sec);line-height:1.5;margin-bottom:20px;">After launch, your arena enters a 24-hour platform review before going live in Explore.</p>
+              <button class="s-btn" style="background:#16a34a;">LAUNCH ARENA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== FLOW: CAPTAIN ====== -->
+  <div id="flow-captain" class="flow-content">
+    <div class="phone-row">
+
+      <!-- Leaderboard -->
+      <div class="phone-wrap">
+        <span class="phone-label">Leaderboard</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div style="font-weight:600;">FSP<span style="color:var(--blue)">.</span></div><div></div></div>
+            <div class="s-content">
+              <div style="font-size:13px;color:var(--text-sec);margin-bottom:4px;">NELK Boys Arena -- Beer Pong -- Season 1</div>
+              <div class="s-status-card">
+                <div style="font-size:11px;opacity:0.6;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Your Status</div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:20px;font-weight:600;">Premier Gold</span><span style="font-size:14px;opacity:0.7;">Rank #3</span></div>
+                <div class="s-status-grid">
+                  <div class="s-status-item"><div class="val">4,820</div><div class="lbl">NCS</div></div>
+                  <div class="s-status-item"><div class="val">48</div><div class="lbl">Squad</div></div>
+                  <div class="s-status-item"><div class="val">$4,280</div><div class="lbl">This Month</div></div>
+                  <div class="s-status-item"><div class="val">45d</div><div class="lbl">Remaining</div></div>
+                </div>
+              </div>
+              <div class="s-tabs">
+                <div class="s-tab active">Leaderboard</div>
+                <div class="s-tab">My Squad</div>
+                <div class="s-tab">Payouts</div>
+              </div>
+              <div class="s-chips" style="margin-bottom:12px;">
+                <span class="s-chip active">Premier</span>
+                <span class="s-chip">Challenger</span>
+              </div>
+              <div class="s-table">
+                <div class="s-table-header"><div class="s-table-col">#</div><div class="s-table-col">Captain</div><div class="s-table-col">NCS</div><div class="s-table-col">Tier</div></div>
+                <div class="s-table-row"><div class="s-table-col">1</div><div class="s-table-col" style="font-weight:500;">@beer_king</div><div class="s-table-col">6,120</div><div class="s-table-col"><span class="s-tier-badge s-tier-gold">Gold</span></div></div>
+                <div class="s-table-row"><div class="s-table-col">2</div><div class="s-table-col" style="font-weight:500;">@pong_master</div><div class="s-table-col">5,440</div><div class="s-table-col"><span class="s-tier-badge s-tier-gold">Gold</span></div></div>
+                <div class="s-table-row you"><div class="s-table-col" style="color:var(--blue)">3</div><div class="s-table-col" style="font-weight:500;color:var(--blue);">@mookie_butts</div><div class="s-table-col" style="font-weight:600;">4,820</div><div class="s-table-col"><span class="s-tier-badge s-tier-gold">Gold</span></div></div>
+                <div class="s-table-row"><div class="s-table-col">4</div><div class="s-table-col" style="font-weight:500;">@cup_hero</div><div class="s-table-col">4,210</div><div class="s-table-col"><span class="s-tier-badge s-tier-gold">Gold</span></div></div>
+                <div class="s-table-row"><div class="s-table-col">5</div><div class="s-table-col" style="font-weight:500;">@tosser</div><div class="s-table-col">3,890</div><div class="s-table-col"><span class="s-tier-badge s-tier-gold">Gold</span></div></div>
+                <div class="s-table-row"><div class="s-table-col" style="color:var(--text-dim)">11</div><div class="s-table-col" style="font-weight:500;">@rookie_1</div><div class="s-table-col">2,100</div><div class="s-table-col"><span class="s-tier-badge s-tier-silver">Silver</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Squad -->
+      <div class="phone-wrap">
+        <span class="phone-label">My Squad</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div style="font-weight:600;">FSP<span style="color:var(--blue)">.</span></div><div></div></div>
+            <div class="s-content">
+              <div class="s-status-card" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;">Team Mook</span><span style="font-size:12px;opacity:0.7;">48 members -- 94% active</span></div>
+              </div>
+              <div class="s-tabs">
+                <div class="s-tab">Leaderboard</div>
+                <div class="s-tab active">My Squad</div>
+                <div class="s-tab">Payouts</div>
+              </div>
+              <div class="s-section-title">Referral Link</div>
+              <div class="s-ref"><span>fsp.app/join/nelk/mookie_butts</span><button class="s-ref-copy">Copy</button></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Referral Tree</div>
+              <div class="s-tree-row"><div class="s-tree-depth">1</div><span><strong>12</strong> paid</span><span style="color:var(--text-sec);">avg 8.2 sessions</span></div>
+              <div class="s-tree-row"><div class="s-tree-depth" style="background:#6366f1;">2</div><span><strong>24</strong> paid</span><span style="color:var(--text-sec);">avg 6.1 sessions</span></div>
+              <div class="s-tree-row"><div class="s-tree-depth" style="background:#8b5cf6;">3</div><span><strong>12</strong> paid</span><span style="color:var(--text-sec);">avg 4.8 sessions</span></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Members</div>
+              <div class="s-table">
+                <div class="s-table-row"><div class="s-table-col" style="flex:0 0 20px;font-size:10px;color:var(--blue)">D1</div><div class="s-table-col" style="font-weight:500;">@player_1</div><div class="s-table-col" style="font-size:12px;color:var(--text-sec);">8 sessions</div><div class="s-table-col" style="flex:0 0 50px;"><span style="color:#16a34a;font-size:12px;font-weight:500;">Active</span></div></div>
+                <div class="s-table-row"><div class="s-table-col" style="flex:0 0 20px;font-size:10px;color:var(--blue)">D1</div><div class="s-table-col" style="font-weight:500;">@player_2</div><div class="s-table-col" style="font-size:12px;color:var(--text-sec);">12 sessions</div><div class="s-table-col" style="flex:0 0 50px;"><span style="color:#16a34a;font-size:12px;font-weight:500;">Active</span></div></div>
+                <div class="s-table-row"><div class="s-table-col" style="flex:0 0 20px;font-size:10px;color:#6366f1">D2</div><div class="s-table-col" style="font-weight:500;">@player_3</div><div class="s-table-col" style="font-size:12px;color:var(--text-sec);">5 sessions</div><div class="s-table-col" style="flex:0 0 50px;"><span style="color:#16a34a;font-size:12px;font-weight:500;">Active</span></div></div>
+                <div class="s-table-row"><div class="s-table-col" style="flex:0 0 20px;font-size:10px;color:#6366f1">D2</div><div class="s-table-col" style="font-weight:500;">@player_4</div><div class="s-table-col" style="font-size:12px;color:var(--text-sec);">3 sessions</div><div class="s-table-col" style="flex:0 0 50px;"><span style="color:var(--text-dim);font-size:12px;font-weight:500;">Inactive</span></div></div>
+                <div class="s-table-row"><div class="s-table-col" style="flex:0 0 20px;font-size:10px;color:#8b5cf6">D3</div><div class="s-table-col" style="font-weight:500;">@player_5</div><div class="s-table-col" style="font-size:12px;color:var(--text-sec);">7 sessions</div><div class="s-table-col" style="flex:0 0 50px;"><span style="color:#16a34a;font-size:12px;font-weight:500;">Active</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payouts -->
+      <div class="phone-wrap">
+        <span class="phone-label">Payouts</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar"><div style="font-weight:600;">FSP<span style="color:var(--blue)">.</span></div><div></div></div>
+            <div class="s-content">
+              <div class="s-status-card" style="text-align:center;">
+                <div style="font-size:11px;opacity:0.6;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Total Earned</div>
+                <div style="font-size:32px;font-weight:600;">$12,840</div>
+                <div style="font-size:13px;opacity:0.6;">3 months active</div>
+              </div>
+              <div class="s-tabs">
+                <div class="s-tab">Leaderboard</div>
+                <div class="s-tab">My Squad</div>
+                <div class="s-tab active">Payouts</div>
+              </div>
+              <div class="s-section-title">Payout History</div>
+              <div class="s-payout-row"><div><div style="font-weight:500;">Mar 2026</div><div style="font-size:11px;color:var(--text-sec);">Premier Gold</div></div><div style="text-align:right;"><div class="s-payout-amount">$4,280</div><span class="s-payout-badge">Paid</span></div></div>
+              <div class="s-payout-row"><div><div style="font-weight:500;">Feb 2026</div><div style="font-size:11px;color:var(--text-sec);">Premier Gold</div></div><div style="text-align:right;"><div class="s-payout-amount">$4,120</div><span class="s-payout-badge">Paid</span></div></div>
+              <div class="s-payout-row"><div><div style="font-weight:500;">Jan 2026</div><div style="font-size:11px;color:var(--text-sec);">Premier Silver</div></div><div style="text-align:right;"><div class="s-payout-amount">$4,440</div><span class="s-payout-badge">Paid</span></div></div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">This Month's Pool</div>
+              <div class="s-calc">
+                <div class="s-calc-row"><span>Premier Gold (10 captains)</span><span style="font-weight:600;">$42,800</span></div>
+                <div class="s-calc-row"><span>Your share (NCS: 4,820)</span><span style="font-weight:600;color:var(--blue);">$4,280</span></div>
+              </div>
+              <div class="s-divider"></div>
+              <div class="s-section-title">Tier History</div>
+              <div class="s-payout-row"><div style="font-size:13px;"><strong>Mar</strong> P:Gold &rarr; P:Gold</div><div style="font-size:12px;color:var(--text-sec);">= Held</div></div>
+              <div class="s-payout-row"><div style="font-size:13px;"><strong>Feb</strong> P:Silver &rarr; P:Gold</div><div style="font-size:12px;color:#16a34a;">&uarr; Promoted</div></div>
+              <div class="s-payout-row"><div style="font-size:13px;"><strong>Jan</strong> -- &rarr; P:Silver</div><div style="font-size:12px;color:var(--blue);">New</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====== FLOW: OPS ====== -->
+  <div id="flow-ops" class="flow-content">
+    <div class="phone-row">
+      <div class="phone-wrap">
+        <span class="phone-label">Ops Review</span>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-screen">
+            <div class="s-bar s-bar-blue"><div style="font-weight:600;">FSP<span style="opacity:0.5">.</span> OPS</div><div style="font-size:13px;opacity:0.6;">@admin</div></div>
+            <div class="s-content">
+              <div class="s-title">Pending Reviews</div>
+              <div class="s-subtitle">Arenas awaiting approval.</div>
+              <div class="s-ops-card">
+                <h4>NELK Boys Arena</h4>
+                <div class="s-ops-meta">
+                  Submitted: Mar 19, 2026<br>
+                  Host: @nelkboys<br>
+                  Sport: Beer Pong | Entry: $399<br>
+                  Splits: 60 / 15 / 25
+                </div>
+                <div class="s-ops-actions">
+                  <button class="s-btn-sm" style="flex:1;">Review Details</button>
+                  <button class="s-btn-sm s-btn-green" style="flex:1;">Approve</button>
+                  <button class="s-btn-sm s-btn-red">Reject</button>
+                </div>
+              </div>
+              <div class="s-ops-card" style="opacity:0.5;">
+                <h4>World Premier Squash</h4>
+                <div class="s-ops-meta">
+                  Submitted: Mar 18, 2026<br>
+                  Host: @wps_official<br>
+                  Sport: Squash | Entry: $399
+                </div>
+                <div class="s-ops-actions">
+                  <button class="s-btn-sm" style="flex:1;">Review Details</button>
+                  <button class="s-btn-sm s-btn-green" style="flex:1;">Approve</button>
+                  <button class="s-btn-sm s-btn-red">Reject</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="section-alt">
+  <div class="inventory">
+    <div class="section-kicker">Screen Inventory</div>
+    <h2 style="font-size:clamp(28px,3.5vw,42px);font-weight:500;letter-spacing:-0.025em;margin-bottom:32px;">11 Screens, 4 Flows</h2>
+    <table class="inv-table">
+      <thead><tr><th>#</th><th>Screen</th><th>Route</th><th>User</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Explore Arenas</td><td class="inv-route">/arenas</td><td>Player</td></tr>
+        <tr><td>2</td><td>Arena Detail</td><td class="inv-route">/arenas/:id</td><td>Player</td></tr>
+        <tr><td>3</td><td>Join: Select Sport</td><td class="inv-route">/arenas/:id/join</td><td>Player</td></tr>
+        <tr><td>4</td><td>Join: Review</td><td class="inv-route">/arenas/:id/join</td><td>Player</td></tr>
+        <tr><td>5</td><td>Join: Payment</td><td class="inv-route">/arenas/:id/join</td><td>Player</td></tr>
+        <tr><td>6</td><td>Join Success</td><td class="inv-route">/arenas/:id/joined</td><td>Player</td></tr>
+        <tr><td>7</td><td>Create Arena (6 steps)</td><td class="inv-route">/create</td><td>Creator</td></tr>
+        <tr><td>8</td><td>Captain Dashboard</td><td class="inv-route">/dashboard</td><td>Captain</td></tr>
+        <tr><td>9</td><td>Ops Review</td><td class="inv-route">/ops/reviews</td><td>Admin</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section id="principles" class="section-blue" style="padding:80px 40px;">
+  <div style="max-width:800px;margin:0 auto;">
+    <div class="section-kicker">Design Principles</div>
+    <h2 style="color:#fff;font-size:clamp(28px,3.5vw,42px);font-weight:500;letter-spacing:-0.025em;margin-bottom:40px;">Guiding Rules</h2>
+    <div style="display:grid;gap:20px;">
+      <div style="display:flex;gap:16px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:14px;">1</div><div><div style="font-weight:500;margin-bottom:4px;">One thing per screen</div><div style="font-size:14px;opacity:0.7;">Each view has a single purpose. No overloaded layouts.</div></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:14px;">2</div><div><div style="font-weight:500;margin-bottom:4px;">Progressive disclosure</div><div style="font-size:14px;opacity:0.7;">Show only what's needed now. Complexity reveals itself as needed.</div></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:14px;">3</div><div><div style="font-weight:500;margin-bottom:4px;">Reduce to essentials</div><div style="font-size:14px;opacity:0.7;">PRD's 5-step join flow reduced to 3. If it can be removed, remove it.</div></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:14px;">4</div><div><div style="font-weight:500;margin-bottom:4px;">Clear next action</div><div style="font-size:14px;opacity:0.7;">Every screen has one obvious CTA. No decision paralysis.</div></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:14px;">5</div><div><div style="font-weight:500;margin-bottom:4px;">Familiar patterns</div><div style="font-size:14px;opacity:0.7;">Tabs, cards, steppers. No novelty for novelty's sake.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:40px;font-size:13px;color:var(--text-dim);">FSP Arena Wireframes -- Awaiting Approval to Build</div>
+
+<script>
+function showFlow(id) {
+  document.querySelectorAll('.flow-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.flow-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('flow-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
